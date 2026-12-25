@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv Singh, data analyst and automation developer for retail stores</title>
+<meta name="description" content="I help retail stores track stock, sales and staff from a phone. Try the live inventory demo.">
+<meta property="og:title" content="Dhruv Singh, data analyst and automation developer for retail stores">
+<meta property="og:description" content="Tap a size, sell a piece, and watch the whole store update itself.">
+<meta name="theme-color" content="#031A22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304222C'/%3E%3Cpath d='M11 8 4 16l7 8M21 8l7 8-7 8' fill='none' stroke='%2363DDF0' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<canvas id="field" aria-hidden="true"></canvas>
+<header class="dock">
+  <a class="logo" href="#home">Dhruv Singh</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Page sections">
+    <a href="#home"><span aria-hidden="true">&lt;</span>Start<span aria-hidden="true">&gt;</span></a>
+    <a href="#ims"><span aria-hidden="true">&lt;</span>Stock system<span aria-hidden="true">&gt;</span></a>
+    <a href="#analysis"><span aria-hidden="true">&lt;</span>Sales answers<span aria-hidden="true">&gt;</span></a>
+    <a href="#automate"><span aria-hidden="true">&lt;</span>Automation<span aria-hidden="true">&gt;</span></a>
+    <a href="#scrape"><span aria-hidden="true">&lt;</span>Web scraping<span aria-hidden="true">&gt;</span></a>
+    <a href="#projects"><span aria-hidden="true">&lt;</span>Projects<span aria-hidden="true">&gt;</span></a>
+    <a href="#experience"><span aria-hidden="true">&lt;</span>Experience<span aria-hidden="true">&gt;</span></a>
+    <a href="#certificates"><span aria-hidden="true">&lt;</span>Certificates<span aria-hidden="true">&gt;</span></a>
+    <a href="#contact"><span aria-hidden="true">&lt;</span>Contact<span aria-hidden="true">&gt;</span></a>
+  </nav>
+  <div class="dock-foot">
+    <a class="btn small" href="https://wa.me/918595069852?text=Hi%20Dhruv%2C%20I%20run%20a%20store%20and%20would%20like%20a%2010-minute%20demo." target="_blank" rel="noopener">Book a demo</a>
+    <a class="cv" href="Dhruv-Singh-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>I turn your store’s data into decisions.</h1>
+    <p class="lead">I’m Dhruv Singh, a data analyst and automation developer in Delhi. I build systems that track stock, sales and staff, so you can run your store from your phone.</p>
+    <div class="actions">
+      <a class="btn" href="https://wa.me/918595069852?text=Hi%20Dhruv%2C%20I%20run%20a%20store%20and%20would%20like%20a%2010-minute%20demo." target="_blank" rel="noopener">Book a 10-minute demo</a>
+      <a class="btn ghost" href="#ims">Try the stock system</a>
+    </div>
+  </div>
+  <img class="me" id="me" src="assets/dhruv-cutout.webp" alt="Dhruv Singh" width="765" height="1024">
+</section>
+
+<div class="leg" data-leg="shelf"><div class="say"><h2>Every shelf in your store is data</h2><p>Each bar is one size of one item. The orange ones will run out within five days. Would you have spotted them?</p></div><div id="laneNames" aria-hidden="true"></div></div>
+
+<section class="ims" id="ims">
+  <div class="wrap">
+    <h2>One sale, and the whole store updates itself</h2>
+    <p class="intro">This is a small working version of my Automated IMS, an inventory management system. Tap a size on the phone to sell one piece. Then watch the stock, the alert and the supplier order.</p>
+    <div class="shop">
+      <div class="phone">
+        <div class="phone-top"><strong>Today’s sales</strong><b id="saleTotal">₹0</b><span id="salePieces">0 pieces sold</span><p id="saleNote" role="status">Tap a size to sell one</p></div>
+        <div class="till" id="till"></div>
+        <button class="btn" id="rush">Play a busy evening</button>
+      </div>
+      <div class="stock">
+        <h3>Stock right now, size by size</h3>
+        <div class="stockbox"><table id="stock"><thead></thead><tbody></tbody></table></div>
+        <p class="fine">Orange means 3 or fewer left. Demo store: stock and prices are made up.</p>
+      </div>
+      <div class="flow">
+        <div><h3>Alerts</h3><ul id="alerts"><li class="none">Nothing is low yet.</li></ul></div>
+        <div><h3>Supplier order</h3><ul id="order"><li class="none">Low sizes will be added here on their own.</li></ul><button class="btn small" id="approve" disabled>Approve order</button><span id="orderStatus" role="status"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="analysis light" id="analysis">
+  <div class="wrap">
+    <h2>Ask your store a question</h2>
+    <p class="intro">A report nobody reads is no use. I start with what you want to know, then build the chart that answers it. These answers come from the demo store above, including the pieces you just sold.</p>
+    <div class="asks" id="asks" role="group" aria-label="Questions">
+      <button data-ask-q="reorder">What should I reorder first?</button>
+      <button data-ask-q="size">Which size sells most?</button>
+      <button data-ask-q="stuck">Where is my money stuck?</button>
+      <button data-ask-q="busy">When is the store busiest?</button>
+      <button data-ask-q="earn">Which items bring in the most?</button>
+    </div>
+    <div class="reply">
+      <div class="reply-text" aria-live="polite"><p class="big" id="aBig"></p><p id="aDo"></p></div>
+      <figure><figcaption id="aCap"></figcaption><div id="aChart"></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="clean light" id="clean">
+  <div class="wrap">
+    <h2>Before any answer, I clean the data</h2>
+    <p class="intro">Bills arrive with the same supplier spelled three ways. Until that is fixed, every report is wrong. Switch on each fix and watch the answer change. These eight lines are made up.</p>
+    <div class="fixes" id="fixes" role="group" aria-label="Cleaning steps">
+      <button data-fix="trim" aria-pressed="false">Trim spaces</button>
+      <button data-fix="case" aria-pressed="false">Fix letter case</button>
+      <button data-fix="city" aria-pressed="false">Merge supplier names</button>
+      <button data-fix="price" aria-pressed="false">Read rates as numbers</button>
+      <button data-fix="dupe" aria-pressed="false">Drop duplicates</button>
+      <button class="all" id="fixAll">Run all five</button>
+    </div>
+    <div class="bench">
+      <div class="sheetbox"><table class="sheet" id="sheet">
+        <thead><tr><th>Item</th><th>Supplier</th><th>Rate</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="answer">
+        <h3>Average rate, by supplier</h3>
+        <div id="cityChart"></div>
+        <p id="verdict" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="automate light" id="automate">
+  <div class="wrap">
+    <h2>What I can take off your hands</h2>
+    <p class="intro">Pick one to see how it works, from the moment something happens in the store to what reaches you.</p>
+    <div class="relay" id="relay" aria-live="polite">
+      <div><h4>This happens</h4><p id="rWhen"></p></div><i aria-hidden="true"></i><div><h4>The system does this</h4><p id="rDoes"></p></div><i aria-hidden="true"></i><div class="get"><h4>You get this</h4><p id="rGet"></p></div>
+    </div>
+    <div class="groups" id="services">
+      <div class="group"><h3>Stock</h3><ul>
+        <li><button class="service" data-when="A piece is sold or received" data-does="Updates the stock for that exact size" data-get="The right count on your phone"><strong>Smart inventory management</strong><span>Track your complete stock from anywhere, anytime.</span></button></li>
+        <li><button class="service" data-when="A size falls below the level you set" data-does="Adds it to that supplier’s order" data-get="One order to check and approve"><strong>Automatic supplier reordering</strong><span>Know what to reorder and when.</span></button></li>
+        <li><button class="service" data-when="A size is about to finish" data-does="Checks which item and how many are left" data-get="An alert before the customer asks"><strong>Instant stock alerts</strong><span>Hear about low and out-of-stock items in time.</span></button></li>
+        <li><button class="service" data-when="You open the dashboard" data-does="Adds up each size across the store" data-get="Gaps and extra stock in one look"><strong>Size-wise stock dashboard</strong><span>See every size of every product.</span></button></li>
+      </ul></div>
+      <div class="group"><h3>Sales</h3><ul>
+        <li><button class="service" data-when="The day’s billing closes" data-does="Compares it with earlier days" data-get="What sold, what slowed, what to do"><strong>Sales reports and analytics</strong><span>Understand sales, performance and trends.</span></button></li>
+        <li><button class="service" data-when="A customer gives feedback" data-does="Saves it with the date and rating" data-get="Every comment in one place"><strong>Customer feedback and reviews</strong><span>Collect what customers think.</span></button></li>
+        <li><button class="service" data-when="Someone looks for your store" data-does="Shows your range and contact details" data-get="A new enquiry on your phone"><strong>Business website and domain</strong><span>Your store on its own web address.</span></button></li>
+      </ul></div>
+      <div class="group"><h3>Staff</h3><ul>
+        <li><button class="service" data-when="A staff member punches in" data-does="Notes the time and marks late arrivals" data-get="A clean register for the day"><strong>Attendance and daily punching</strong><span>Record who came, and when.</span></button></li>
+        <li><button class="service" data-when="The month ends" data-does="Counts days, advances and deductions" data-get="A salary sheet ready to check"><strong>Monthly payroll</strong><span>Salaries worked out from attendance.</span></button></li>
+        <li><button class="service" data-when="A task is due" data-does="Reminds the person it belongs to" data-get="What is done and what is pending"><strong>Checklists and task tracking</strong><span>Daily work that gets ticked off.</span></button></li>
+        <li><button class="service" data-when="Work is recorded through the month" data-does="Scores it against each target" data-get="A scorecard for every person"><strong>Staff KPI and KRA tracking</strong><span>Measure performance fairly.</span></button></li>
+      </ul></div>
+      <div class="group"><h3>Paperwork</h3><ul>
+        <li><button class="service" data-when="Goods go back to a supplier" data-does="Prepares the debit note and follows it" data-get="No return is forgotten"><strong>Goods return and debit notes</strong><span>Keep track of what goes back to suppliers.</span></button></li>
+        <li><button class="service" data-when="One step of a job is finished" data-does="Passes it to the next person" data-get="Delays marked, with a name on them"><strong>FMS and business workflows</strong><span>See where work is stuck.</span></button></li>
+        <li><button class="service" data-when="You tell me what you repeat every day" data-does="I build it around the way you work" data-get="That job done without you"><strong>Custom automation</strong><span>Have a repetitive task? Let’s automate it.</span></button></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <h2>Tested in real stores, not just on my laptop</h2>
+    <div class="stores"><p><strong>Goel Garments</strong>Kamla Nagar, Delhi</p><p><strong>Raj Boutique</strong>Tri Nagar, Delhi</p></div>
+    <div class="reasons">
+      <div><h3>Keep your ERP</h3><p>My tools work alongside the system you already use. You don’t have to replace it.</p></div>
+      <div><h3>Built around your store</h3><p>Your sizes, your suppliers, your staff and your way of working decide how it is set up.</p></div>
+      <div><h3>Less routine, more selling</h3><p>The aim is simple: less time on registers and follow-ups, more time growing the business.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="leg" id="open" data-leg="open"><div class="say"><h2>I can open up other websites too</h2><p>This is this very page, pulled apart layer by layer. Web scraping is knowing which box holds the data you need.</p></div></div>
+
+<section class="scrape" id="scrape">
+  <div class="wrap">
+    <h2>Try it: scrape this page</h2>
+    <p class="intro">Product lists, prices, public listings: I collect them with Python, BeautifulSoup and Selenium. Pick a target and the scraper reads this page for real. You can keep the file.</p>
+    <div class="lab">
+      <div class="editor">
+        <div class="targets" role="group" aria-label="What to scrape">
+          <button data-sel=".job">Jobs</button>
+          <button data-sel=".cert">Certificates</button>
+          <button data-sel=".project">Projects</button>
+          <button data-sel=".service">Services</button>
+          <button data-sel="a[href^=http]">Links</button>
+        </div>
+        <form id="scrapeForm">
+<pre class="code"><span class="k">from</span> bs4 <span class="k">import</span> BeautifulSoup
+<span class="k">import</span> requests
+
+page = requests.get(<span class="s">"https://dhruvxportfolio.netlify.app"</span>)
+soup = BeautifulSoup(page.text, <span class="s">"html.parser"</span>)
+
+rows = soup.select(</pre>
+          <label class="selector"><span class="sr">CSS selector</span><input id="selector" value=".job" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<pre class="code">)</pre>
+          <div class="run"><button class="btn" type="submit">Run scraper</button><span id="runStatus" role="status"></span></div>
+        </form>
+      </div>
+      <figure class="map">
+        <canvas id="minimap" aria-hidden="true"></canvas>
+        <figcaption>This page, from above</figcaption>
+      </figure>
+      <div class="results">
+        <div class="tablebox" id="tablebox" tabindex="0" aria-label="Scraped rows">
+          <p class="empty">No rows yet. Run the scraper to fill this table.</p>
+        </div>
+        <div class="results-foot">
+          <span id="rowCount">0 rows</span>
+          <button class="btn small" id="csvBtn" disabled>Download CSV</button>
+        </div>
+      </div>
+    </div>
+    <p class="inspect-line"><button class="inspect-btn" id="inspectBtn" aria-pressed="false">Inspect this page</button><span>Or point at anything on the page and click to collect it yourself.</span></p>
+  </div>
+</section>
+
+<section class="projects light" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <article class="project flagship"><div class="mini" id="mini" aria-hidden="true"></div><div><h3>Automated IMS for retail stores</h3><p>An inventory management system that shows stock size by size, warns before a size runs out, and prepares the supplier order. Built for garment stores and tested in Delhi.</p><a href="#ims">Try the working demo</a></div></article>
+    <div class="ml">
+      <article class="project"><canvas data-viz="cancer" aria-hidden="true"></canvas><h3>Cancer prediction model</h3><p>A machine learning model that sorts cases into two classes.</p><a href="#contact" data-ask="Cancer prediction model">Ask about this project</a></article>
+      <article class="project"><canvas data-viz="zomato" aria-hidden="true"></canvas><h3>Zomato restaurant analysis</h3><p>Exploring restaurant listings to find patterns.</p><a href="#contact" data-ask="Zomato restaurant analysis">Ask about this project</a></article>
+      <article class="project"><canvas data-viz="person" aria-hidden="true"></canvas><h3>Missing person identification</h3><p>A portal that uses machine learning and a data pipeline to find matches.</p><a href="#contact" data-ask="Missing person identification portal">Ask about this project</a></article>
+    </div>
+    <p class="fine">The moving pictures above are illustrations, not project results.</p>
+    <div class="web">
+      <article class="project"><img src="assets/project-food.webp" alt="Food ordering site with dishes, prices and order buttons" loading="lazy" width="1200" height="549"><div><h3>Hungry Hound food ordering</h3><p>The customer side of a food ordering website.</p><p class="links"><a href="https://hungerhound.netlify.app/" target="_blank" rel="noopener">Open site</a><a href="https://github.com/dhruvsingh218/FOOD-WEBSITE-USER-PANNEL" target="_blank" rel="noopener">View code</a></p></div></article>
+      <article class="project"><img src="assets/project-cricket.webp" alt="Cricket club landing page over a stadium photo" loading="lazy" width="1200" height="573"><div><h3>Cricket Fever Club</h3><p>An animated, responsive landing page.</p><p class="links"><a href="https://main--cricket-fever-club.netlify.app/" target="_blank" rel="noopener">Open site</a><a href="https://github.com/dhruvsingh218/Animated-crciket-club-site" target="_blank" rel="noopener">View code</a></p></div></article>
+      <article class="project"><img src="assets/project-stopwatch.webp" alt="Stopwatch page with lap times" loading="lazy" width="1200" height="573"><div><h3>Animated stopwatch</h3><p>A stopwatch with laps and graphics.</p><p class="links"><a href="https://animated-stopwatch.netlify.app/" target="_blank" rel="noopener">Open site</a><a href="https://github.com/dhruvsingh218/Animated-stopwatch" target="_blank" rel="noopener">View code</a></p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="experience light" id="experience">
+  <div class="wrap">
+    <h2>Experience on a timeline</h2>
+    <p class="intro">Every bar is drawn to real dates. Open a row to see what I did there.</p>
+    <div class="gantt" id="gantt">
+      <div class="axis" aria-hidden="true"></div>
+
+      <details class="job" data-from="2025-05-06" data-to="2025-09-02" data-kind="data" open>
+        <summary><span class="who"><strong class="org">Ozibook</strong><span class="role">Data analyst and automation developer</span></span><span class="track"><i></i></span><span class="when">May to Sep 2025</span></summary>
+        <ul><li>Collected and analysed data with Apollo, BeautifulSoup and Selenium.</li><li>Cleaned and validated data from multiple sources.</li><li>Built interactive BI dashboards, SQL queries and data models.</li><li>Met clients one to one and turned their requirements into a plan.</li></ul>
+      </details>
+      <details class="job" data-from="2025-03-01" data-to="2025-05-31" data-kind="data">
+        <summary><span class="who"><strong class="org">Edunet Foundation</strong><span class="role">Data analyst, Power BI</span></span><span class="track"><i></i></span><span class="when">Mar to May 2025</span></summary>
+        <ul><li>Analysed carbon footprints across sectors in Power BI.</li><li>Documented the findings and presented them to stakeholders and at a seminar.</li></ul>
+      </details>
+      <details class="job" data-from="2025-03-01" data-to="2025-05-31" data-kind="other">
+        <summary><span class="who"><strong class="org">Freelance</strong><span class="role">Graphic designer</span></span><span class="track"><i></i></span><span class="when">Mar to May 2025</span></summary>
+        <ul><li>Designed logos for Babyloop and Alfa Services.</li><li>Created and edited content for Babyloop.</li></ul>
+      </details>
+      <details class="job" data-from="2025-01-01" data-to="2025-02-15" data-kind="data">
+        <summary><span class="who"><strong class="org">Deloitte</strong><span class="role">Data analytics job simulation</span></span><span class="track"><i></i></span><span class="when">Jan to Feb 2025</span></summary>
+        <ul><li>Completed data analysis and forensic technology tasks.</li><li>Built a data dashboard in Tableau.</li></ul>
+      </details>
+      <details class="job" data-from="2024-07-01" data-to="2024-08-07" data-kind="other">
+        <summary><span class="who"><strong class="org">Prodigy Infotech</strong><span class="role">Web developer</span></span><span class="track"><i></i></span><span class="when">Jul to Aug 2024</span></summary>
+        <ul><li>Built a landing page, an e-commerce shop and a digital stopwatch with HTML, CSS and JavaScript.</li></ul>
+      </details>
+      <details class="job" data-from="2024-05-06" data-to="2024-07-06" data-kind="data">
+        <summary><span class="who"><strong class="org">YBI Foundation</strong><span class="role">Data analyst</span></span><span class="track"><i></i></span><span class="when">May to Jul 2024</span></summary>
+        <ul><li>Created a weather prediction model with Python libraries.</li><li>Cleaned and formatted data in Python.</li></ul>
+      </details>
+      <details class="job" data-from="2023-06-06" data-to="2023-07-05" data-kind="other">
+        <summary><span class="who"><strong class="org">Internshala</strong><span class="role">Ethical hacking training</span></span><span class="track"><i></i></span><span class="when">Jun to Jul 2023</span></summary>
+        <ul><li>Five weeks on information security, computer networks and the OWASP top 10.</li><li>Scored 100% in the final assessment.</li></ul>
+      </details>
+    </div>
+    <p class="key"><span class="data">Data work</span><span class="other">Web, design and security</span></p>
+    <div class="also">
+      <p><strong>Retail automation</strong>, for Goel Garments, Kamla Nagar and Raj Boutique, Tri Nagar.</p>
+      <p><strong>Digital marketing executive</strong>, SLK Pvt. Ltd. One year.</p>
+      <p><strong>B.Tech, Computer Science and Engineering</strong>, JB Institute of Technology, Dehradun. 2022 to present.</p>
+      <p><strong>Higher secondary</strong>, Sarvodaya Bal Vidyalaya, New Delhi. 2021, 89.8%.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tools light" id="tools">
+  <div class="wrap toolgrid">
+    <div>
+      <h2>Which tool, used where</h2>
+      <p class="intro">Drag the nodes around. Point at one to see what it connects to.</p>
+      <p class="key"><span class="data">Tools</span><span class="other">Places I used them</span></p>
+      <div class="toollist">
+        <h3>Everything I work with</h3>
+        <ul>
+          <li class="tool">Python</li><li class="tool">BeautifulSoup</li><li class="tool">Selenium</li><li class="tool">SQL</li><li class="tool">Power BI</li><li class="tool">Tableau</li><li class="tool">Excel</li><li class="tool">Machine learning</li><li class="tool">Apollo</li><li class="tool">HTML</li><li class="tool">CSS</li><li class="tool">JavaScript</li><li class="tool">React</li><li class="tool">TypeScript</li><li class="tool">Node.js</li><li class="tool">PHP</li><li class="tool">PostgreSQL</li><li class="tool">C++</li><li class="tool">Java</li>
+        </ul>
+      </div>
+    </div>
+    <svg id="graph" role="img" aria-label="Network linking each tool to the internships where it was used"></svg>
+  </div>
+</section>
+
+<section class="certs" id="certificates">
+  <div class="wrap">
+    <div class="letter">
+      <blockquote>“We highly recommend him.”</blockquote>
+      <p>Rithesh Darish, founder of Ozibook, on five months of data collection, analysis and reporting.</p>
+      <a class="btn ghost" href="assets/letter-ozibook.webp" data-view="Letter of recommendation, Ozibook">Read the letter</a>
+    </div>
+    <h2>Certificates</h2>
+    <div class="certgrid">
+      <div class="certlist" id="certlist">
+        <a class="cert" href="assets/cert-ozibook.webp"><span class="name">Data analyst and automation developer</span><span class="by">Ozibook</span><time datetime="2025-09">Sep 2025</time></a>
+        <a class="cert" href="assets/cert-deloitte.webp"><span class="name">Data analytics job simulation</span><span class="by">Deloitte</span><time datetime="2025-01">Jan 2025</time></a>
+        <a class="cert" href="assets/cert-full-stack.webp"><span class="name">Full stack web development, demo session</span><span class="by">Edureka</span><time datetime="2024-12">Dec 2024</time></a>
+        <a class="cert" href="assets/cert-prodigy.webp"><span class="name">Web development internship</span><span class="by">Prodigy Infotech</span><time datetime="2024-08">Aug 2024</time></a>
+        <a class="cert" href="assets/cert-python.webp"><span class="name">Python programming internship</span><span class="by">YBI Foundation</span><time datetime="2024-07">Jul 2024</time></a>
+        <a class="cert" href="assets/cert-ai-data.webp"><span class="name">AI and data skills</span><span class="by">YBI Foundation</span><time datetime="2024-06">Jun 2024</time></a>
+        <a class="cert" href="assets/cert-google-analytics.webp"><span class="name">Google Analytics for Beginners</span><span class="by">Google Analytics Academy</span><time></time></a>
+        <a class="cert" href="assets/cert-ethical-hacking.webp"><span class="name">Ethical hacking</span><span class="by">Internshala</span><time datetime="2023-07">Jul 2023</time></a>
+        <a class="cert" href="assets/cert-digital-marketing.webp"><span class="name">Digital marketing</span><span class="by">JB Institute of Technology</span><time datetime="2023-05">May 2023</time></a>
+      </div>
+      <div class="preview" aria-hidden="true"><img id="certPreview" src="assets/cert-ozibook.webp" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="you" id="you">
+  <div class="wrap">
+    <h2>While you looked around, this page took notes</h2>
+    <p class="intro">This is your visit, measured as it happened. I can do the same for a business: what gets attention and what gets walked past. Your data never left your browser, and it disappears when you close the tab.</p>
+    <div class="yougrid">
+      <figure>
+        <canvas id="youPrint" role="img" aria-label="A spiral line drawn from your visit"></canvas>
+        <figcaption>Your visit as one line, starting at the centre. Colour is the section you were in, wobble is how much you moved, white dots are clicks. Go back up and explore, and it keeps growing.</figcaption>
+      </figure>
+      <div class="youtext">
+        <h3>What I can tell from <span id="youTime">0 s</span> of data</h3>
+        <ul id="youFindings"></ul>
+        <ul id="youBars"></ul>
+        <div class="actions"><button class="btn" id="youSave">Save my print</button><button class="btn ghost" id="youUse">Start a message from this</button></div>
+        <p class="youlinks"><button id="youReplay">Replay my visit</button><button id="youErase">Erase it</button><span id="youStatus" role="status"></span></p>
+      </div>
+      <figure class="youmap"><canvas id="youMap" aria-hidden="true"></canvas><figcaption>Your route down the page</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="leg short" data-leg="talk" aria-hidden="true"></div>
+
+<section class="contact" id="contact">
+  <div class="wrap contactgrid">
+    <div>
+      <h2>See it work for your store</h2>
+      <p class="intro">Ten minutes, in person or on a video call. Tell me what eats up your day and I’ll show you what can run by itself.</p>
+      <a class="btn wa" href="https://wa.me/918595069852?text=Hi%20Dhruv%2C%20I%20run%20a%20store%20and%20would%20like%20a%2010-minute%20demo." target="_blank" rel="noopener">Book the demo on WhatsApp</a>
+      <ul class="social">
+        <li><a href="https://www.linkedin.com/in/dhruv-singh-ds13/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/dhruvsingh218" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://api.whatsapp.com/send?phone=918595069852" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/dhruv.x_13/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="d1e15ed4-2cc0-4498-8b4d-3fa2583ffe6d">
+      <input type="hidden" name="subject" id="subject" value="Demo request from the website">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Phone or WhatsApp<input type="tel" name="phone" autocomplete="tel" required></label>
+      <label>Store name and area<input name="store" autocomplete="organization"></label>
+      <label>Email (optional)<input type="email" name="email" autocomplete="email"></label>
+      <label class="full">What takes up most of your time?<textarea name="message" rows="4" required></textarea></label>
+      <div class="full run"><button class="btn" type="submit">Request a demo</button><span id="formStatus" role="status"></span></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><p>Dhruv Singh, 2026</p><a href="#home">Back to top</a></footer>
+
+<button id="chatToggle" class="chat-toggle" aria-expanded="false" aria-controls="chat">Ask<span class="long"> about Dhruv</span></button>
+<div class="chat" id="chat" hidden>
+  <div class="chat-head"><strong>Ask about Dhruv</strong><button id="chatClose" aria-label="Close chat">Close</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chat-quick"><button>Demo</button><button>Stock system</button><button>My ERP</button><button>Price</button><button>Skills</button></div>
+  <form id="chatForm"><label class="sr" for="chatInput">Your question</label><input id="chatInput" placeholder="Does it work with my ERP?" autocomplete="off"><button>Ask</button></form>
+</div>
+
+<div class="tray" id="tray" hidden><span id="trayText">Point at anything, click to collect it.</span><button id="trayView">See table</button><button id="trayExit">Stop inspecting</button></div>
+<div class="box" id="box" hidden><i class="m"></i><i class="p"></i><i class="c"></i><b></b></div>
+
+<dialog id="viewer"><button id="viewerClose">Close</button><img alt=""></dialog>
+
+<script src="portrait.js"></script>
+<script src="store.js"></script>
+<script src="field.js"></script>
+<script src="script.js"></script>
+<script src="visit.js"></script>
+</body>
+</html>
