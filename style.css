@@ -361,3 +361,4 @@ html{scroll-padding-top:0}
 #laneNames span{color:var(--orange);font-weight:700;font-size:.92rem}.heat i{height:36px}.asks{margin-bottom:34px}
 @media(min-width:1121px){.chat-toggle{left:22px;right:auto;bottom:18px;width:calc(var(--dock) - 44px);padding:10px;box-shadow:none;background:none;border:1.5px solid var(--yellow);color:var(--yellow)}.chat-toggle:hover{background:var(--yellow);color:#031A22}.chat-toggle .long{display:inline}.dock-foot{padding-bottom:54px}.chat{left:calc(var(--dock) + 20px);right:auto}}
 #laneNames span{background:var(--orange);color:#031A22;padding:3px 9px;text-shadow:none}
+@media(max-width:1120px){.chat-toggle{bottom:84px}}
